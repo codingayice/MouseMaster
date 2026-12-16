@@ -1,66 +1,49 @@
-# MouseMaster for Windows
+# MouseMaster
 
-基于开源键盘控鼠引擎 [petoncle/mousemaster](https://github.com/petoncle/mousemaster)（v96）封装的 **Windows 11 原生客户端与图形安装向导**。
-
-让「纯键盘控鼠」告别黑框命令行和手写 `.properties` 配置，开箱即用。
+基于开源项目 [petoncle/mousemaster](https://github.com/petoncle/mousemaster) 封装的 Windows 键盘控鼠客户端与图形安装程序。
 
 ---
 
-## 核心特性
+## 它是做什么的
 
-- **像 Flow Launcher 一样的托盘工具体验**：启动即静默常驻右下角托盘并启用键盘控鼠，无控制台黑框；关闭设置窗口不影响后台运行。
-- **原生 Windows 11 Fluent UI**：
-  - 自绘圆角悬浮托盘右键菜单 + `Segoe Fluent Icons` 矢量图标。
-  - 原生 Win11 浅/深色自适应设置界面（常规 / 按键映射 / 手感与速度 / 快捷键速查），保存配置后顶部/底部 Fluent 轻提示条即时反馈。
-- **优化后的单手操控方案**：
-  - **5 个入口模式**：`Ctrl + Shift + S`（隐形操盘）、`Ctrl + Shift + Space`（UI 控件打标）、`Ctrl + Shift + G`（全屏两级网格）、`Ctrl + Shift + C`（3 层递归九宫格）、`Ctrl + Shift + M`（跨多屏瞬移）。
-  - **激活态单键操作**：`W / A / S / D` 移动光标，`Q / E / Z / V` 左键/右键/中键/拖拽开关，`F / G / C / M` 单键切模式。
-  - **独立滚动模式**：按 `Space`（可自定义）进入琥珀色滚动模式，直接用移动键滚屏；也支持切换为独立滚动键 `K / J / H / L`。
-  - **直觉确认与逐级回退**：任意打标模式按 **`Enter`** 提前确认落位，按 **`Esc` / `BackSpace`** 逐级回退上一步。
-- **完整图形安装向导**：一键生成 `MouseMaster-Setup.exe`，支持自选安装目录、桌面/开始菜单快捷方式、开机自启与 Windows 系统标准卸载。
+让你在 Windows 上**无需手离开键盘即可完成全部鼠标操作**——包括移动光标、左/中/右键点击、双击、拖拽、页面滚动，以及通过屏幕字母标签直接跳转点击界面上的按钮与链接。启动后静默常驻右下角系统托盘，无需命令行黑框或手写配置文件。
 
 ---
 
-## 快速安装
+## 主要功能
 
-直接前往本仓库 [Releases](https://github.com/codingayice/MouseMaster/releases) 下载 **`MouseMaster-Setup.exe`** 双击安装即可（需 Windows 10/11 与 [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)）。
-
----
-
-## 目录结构
-
-```text
-├── App/                      # .NET 9 WPF 客户端源码 (MouseMaster.exe)
-│   ├── Models/               # 配置数据模型
-│   ├── Services/             # .properties 生成器与内核进程托管
-│   ├── SettingsWindow.xaml   # Windows 11 Fluent 设置窗口
-│   └── TrayMenuWindow.xaml   # 自绘 Fluent 托盘右键菜单
-└── Installer/                # .NET 9 WPF 图形安装/卸载向导 (MouseMaster-Setup.exe)
-```
+- **多模式键盘控鼠**：支持隐形光标操盘、UI 控件智能打标点击、全屏网格精确定位、3×3 递归九宫格、跨多屏瞬移及独立滚屏。
+- **自由键位录制**：点击任意功能即可直接按下单键或组合键录制（无视中文输入法拦截），支持同一功能绑定多个按键与冲突实时检测。
+- **多方案一键切换**：支持创建、复制、导入/导出多套按键方案，并可通过托盘右键菜单随时切换。
+- **手感与高级调节**：可自定义移动/滚动速度与加减倍率、慢速微调/快速冲刺键、递归层数、指示器颜色，以及追加原生自定义规则。
 
 ---
 
-## 从源码构建
+## 如何使用
 
-前置依赖：[.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0) 以及上游 [petoncle/mousemaster](https://github.com/petoncle/mousemaster/releases) 的 `mousemaster.exe`。
+### 1. 安装与运行
 
-```powershell
-# 1. 发布主客户端
-dotnet publish App/MouseMasterStudio.csproj -c Release -r win-x64 --self-contained false -o dist/App
+1. 前往本仓库 [Releases](https://github.com/codingayice/MouseMaster/releases) 下载最新的 **`MouseMaster-Setup.exe`** 双击安装（需 Windows 10/11 及 [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0)）。
+2. 启动后在系统托盘右键点击 **MouseMaster** 图标，即可打开设置界面、切换配置方案或查看速查。
 
-# 2. 放入上游 mousemaster 内核
-New-Item -ItemType Directory -Path dist/App/engine -Force | Out-Null
-Copy-Item path\to\mousemaster.exe dist/App/engine/mousemaster-core.exe -Force
+### 2. 默认按键上手
 
-# 3. 压缩为安装包内嵌载荷并构建 Setup.exe
-Compress-Archive -Path dist/App/* -DestinationPath Installer/payload.zip -Force
-dotnet publish Installer/Setup.csproj -c Release -r win-x64 --self-contained false -o dist/InstallerOut
-Copy-Item dist/InstallerOut/MouseMaster-Setup.exe dist/MouseMaster-Setup.exe -Force
-```
+| 场景 | 默认按键 | 说明 |
+| --- | --- | --- |
+| 全局呼出 | `Ctrl + Shift + S` | 进入操盘模式 |
+| | `Ctrl + Shift + Space` | UI 控件打标（敲字母直接点选按钮/链接） |
+| | `Ctrl + Shift + G` / `C` / `M` | 全屏两级网格 / 3×3 九宫格 / 跨双屏瞬移 |
+| 操盘模式内 | `W / A / S / D` 或方向键 | 上下左右移动光标（按住 `Alt` 慢速、`Shift` 快速） |
+| | `Q` / `E` / `Z` / `V` | 左键 / 右键 / 中键 / 拖拽开关 |
+| | `Space` / `F` / `G` / `C` / `M` | 进入滚动模式 / 切到 UI 打标 / 网格 / 九宫格 / 双屏 |
+| 滚动与退出 | `Space`（默认切换模式） | 进入滚动模式后用移动键滚屏；`Esc` 退出 |
+| 打标通用 | `Enter` / `Esc` / `BackSpace` | 提前确认落位 / 逐级回退上一步 |
+| 随手提示 | 按住 `F1` | 在屏幕中央显示当前方案悬浮速查卡 |
+
+> 所有快捷键与手感参数均可在设置界面的「按键映射」与「手感与外观」中随时修改并即时生效。
 
 ---
 
-## 致谢与许可声明
+## 致谢
 
-- 本项目内置调度的底层核心引擎来自开源项目 [petoncle/mousemaster](https://github.com/petoncle/mousemaster)。
-- 上游二进制程序内嵌使用了基于 **LGPL** 协议分发的 Qt 与 QtJambi 组件（可在原生引擎参数 `--licenses` 中查看完整第三方许可文本）。
+底层控鼠引擎来自开源项目 [petoncle/mousemaster](https://github.com/petoncle/mousemaster)。

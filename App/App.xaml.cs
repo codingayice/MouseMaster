@@ -39,6 +39,21 @@ public partial class App : System.Windows.Application
         _configService.Save(cfg);
 
         _engineManager = new EngineManager(_configService);
+        _engineManager.StatusChanged += (running, _) =>
+        {
+            if (_isExiting || _trayIcon == null) return;
+            try
+            {
+                Dispatcher.BeginInvoke(() =>
+                {
+                    if (_trayIcon != null && !_isExiting)
+                    {
+                        _trayIcon.Text = running ? "MouseMaster" : "MouseMaster（等待恢复）";
+                    }
+                });
+            }
+            catch { }
+        };
         _engineManager.Start();
 
         SetupTrayIcon();
@@ -113,15 +128,22 @@ public partial class App : System.Windows.Application
             return;
         }
 
+        if (_configService == null) return;
+
         _trayMenu = new TrayMenuWindow(
+            profiles: _configService.ListProfiles(),
+            activeProfileId: _configService.ActiveProfileId,
+            onSwitchProfile: id =>
+            {
+                _configService.SwitchProfile(id);
+                _ = _engineManager?.RestartAsync();
+                _settingsWindow?.ReloadActiveProfile();
+            },
             onSettings: () => OpenSettings(0),
-            onCheatsheet: () => OpenSettings(3),
+            onCheatsheet: () => OpenSettings(4),
             onOpenDir: () =>
             {
-                if (_configService != null)
-                {
-                    Process.Start(new ProcessStartInfo("explorer.exe", _configService.DataDir) { UseShellExecute = true });
-                }
+                Process.Start(new ProcessStartInfo("explorer.exe", _configService.DataDir) { UseShellExecute = true });
             },
             onRestart: RestartSelf,
             onExit: ExitCompletely
@@ -149,7 +171,7 @@ public partial class App : System.Windows.Application
 
     private void RestartSelf()
     {
-        _engineManager?.Restart();
+        _ = _engineManager?.RestartAsync();
         _trayIcon?.ShowBalloonTip(1500, "MouseMaster", "已重新加载生效", Forms.ToolTipIcon.Info);
     }
 
