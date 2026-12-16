@@ -48,7 +48,7 @@ public partial class SettingsWindow : Window
         ]),
         new("操盘模式：切换与退出",
         [
-            new(ActionIds.EnterScrollFromActive, "进入滚动模式", "在操盘态按此键切入滚动模式（按 Esc 回退）"),
+            new(ActionIds.EnterScrollFromActive, "进入/退出滚动模式", "在操盘态按一下进入滚动模式，再按一下（或按 Esc）退出"),
             new(ActionIds.SwitchUiHint, "切到 UI 控件打标", "激活状态下直接切换"),
             new(ActionIds.SwitchGrid, "切到全屏网格", "激活状态下直接切换"),
             new(ActionIds.SwitchRecursive, "切到 3×3 九宫格", "激活状态下直接切换"),
@@ -522,7 +522,7 @@ public partial class SettingsWindow : Window
             : string.Join(" / ", _cfg.GetKeys(aid).Select(KeySyntax.ToUiLabel));
 
         string scrollLine = _cfg.ScrollModeType == "ToggleMode"
-            ? $"按 {F(ActionIds.EnterScrollFromActive)} 进入滚动模式，再用 {F(ActionIds.ScrollUp)} / {F(ActionIds.ScrollLeft)} / {F(ActionIds.ScrollDown)} / {F(ActionIds.ScrollRight)} 滚屏；按 {F(ActionIds.HintBack)} 回退"
+            ? $"按 {F(ActionIds.EnterScrollFromActive)} 进入滚动模式，再用 {F(ActionIds.ScrollUp)} / {F(ActionIds.ScrollLeft)} / {F(ActionIds.ScrollDown)} / {F(ActionIds.ScrollRight)} 滚屏；再按 {F(ActionIds.EnterScrollFromActive)} 或 {F(ActionIds.HintBack)} 退出"
             : $"操盘态直接按 {F(ActionIds.ScrollUp)} / {F(ActionIds.ScrollLeft)} / {F(ActionIds.ScrollDown)} / {F(ActionIds.ScrollRight)} 滚屏";
 
         TxtCheatsheet.Text =

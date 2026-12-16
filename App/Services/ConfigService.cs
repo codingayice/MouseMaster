@@ -457,6 +457,8 @@ public sealed class ConfigService
         string dragUp = KeySyntax.BuildReleaseOrList(c.GetKeys(ActionIds.DragToggle));
 
         string toScrollFromActive = KeySyntax.BuildComboOrList(c.GetKeys(ActionIds.EnterScrollFromActive), actionForbidden);
+        string toScrollTap = KeySyntax.BuildTapOrList(c.GetKeys(ActionIds.EnterScrollFromActive), actionForbidden);
+        string enterScrollDirTap = KeySyntax.BuildTapOrList(c.GetKeys(ActionIds.EnterScrollDirect));
         string swUi = KeySyntax.BuildComboOrList(c.GetKeys(ActionIds.SwitchUiHint), actionForbidden);
         string swGrid = KeySyntax.BuildComboOrList(c.GetKeys(ActionIds.SwitchGrid), actionForbidden);
         string swRec = KeySyntax.BuildComboOrList(c.GetKeys(ActionIds.SwitchRecursive), actionForbidden);
@@ -531,7 +533,7 @@ idle-mode.push-mode-to-history-stack=true");
         if (enterGrid != "none") sb.AppendLine($"idle-mode.to.hint1-mode={enterGrid}");
         if (enterRec != "none") sb.AppendLine($"idle-mode.to.recursive-hint1-mode={enterRec}");
         if (enterMon != "none") sb.AppendLine($"idle-mode.to.monitor-mode={enterMon}");
-        if (enterScrollDir != "none") sb.AppendLine($"idle-mode.to.wheel-mode={enterScrollDir}");
+        if (enterScrollDir != "none") sb.AppendLine($"idle-mode.to.wheel-mode={enterScrollDirTap}");
 
         if (scrollModeIdle != "none")
         {
@@ -810,7 +812,7 @@ _recursive-hint-style-mode.overlay.subdecoration-font-vertical-alignment=middle"
 
         if (isToggleWheel && toScrollFromActive != "none")
         {
-            sb.AppendLine($"_action-mode.to.wheel-mode={toScrollFromActive}");
+            sb.AppendLine($"_action-mode.to.wheel-mode={toScrollTap}");
         }
         if (swUi != "none" || enterUiHint != "none")
         {
@@ -841,9 +843,10 @@ _recursive-hint-style-mode.overlay.subdecoration-font-vertical-alignment=middle"
             // wheel-mode
             sb.AppendLine("wheel-mode=_base-mode");
             sb.AppendLine("wheel-mode.push-mode-to-history-stack=true");
-            if (toScrollFromActive != "none")
+            string wheelEatToggle = string.Join(" | ", new[] { toScrollFromActive, enterScrollDir }.Where(s => s != "none").Distinct());
+            if (!string.IsNullOrEmpty(wheelEatToggle))
             {
-                sb.AppendLine($"wheel-mode.noop.eatscrolltoggle={toScrollFromActive}");
+                sb.AppendLine($"wheel-mode.noop.eatscrolltoggle={wheelEatToggle}");
             }
             sb.AppendLine("wheel-mode.indicator=_base-mode.indicator");
             sb.AppendLine($"wheel-mode.indicator.fill-color={c.WheelIndicatorColor}");
@@ -885,7 +888,11 @@ _recursive-hint-style-mode.overlay.subdecoration-font-vertical-alignment=middle"
             {
                 sb.AppendLine($"wheel-mode.to.monitor-mode={string.Join(" | ", new[] { swMon, enterMon }.Where(s => s != "none"))}");
             }
-            sb.AppendLine($"wheel-mode.to.previous-mode-from-history-stack={hintBack}");
+            string wheelExitAll = string.Join(" | ", new[] { hintBack, toScrollTap, enterScrollDirTap }.Where(s => s != "none").Distinct());
+            if (!string.IsNullOrEmpty(wheelExitAll))
+            {
+                sb.AppendLine($"wheel-mode.to.previous-mode-from-history-stack={wheelExitAll}");
+            }
         }
 
         if (dragUp != "none")

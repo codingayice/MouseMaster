@@ -242,10 +242,28 @@ public static class KeySyntax
         return $"_{{{string.Join(" ", p.Modifiers.Append(p.MainKey))}}}";
     }
 
+    public static string ToComboTap(string binding, IEnumerable<string>? forbiddenBareModifiers = null)
+    {
+        var p = Parse(binding);
+        if (p == null) return string.Empty;
+
+        string press = ToComboPress(binding, forbiddenBareModifiers);
+        return string.IsNullOrEmpty(press) ? string.Empty : $"{press} -{p.MainKey}";
+    }
+
     public static string BuildComboOrList(IEnumerable<string> bindings, IEnumerable<string>? forbiddenBareModifiers = null)
     {
         var items = bindings
             .Select(b => ToComboPress(b, forbiddenBareModifiers))
+            .Where(s => !string.IsNullOrEmpty(s))
+            .ToList();
+        return items.Count == 0 ? "none" : string.Join(" | ", items);
+    }
+
+    public static string BuildTapOrList(IEnumerable<string> bindings, IEnumerable<string>? forbiddenBareModifiers = null)
+    {
+        var items = bindings
+            .Select(b => ToComboTap(b, forbiddenBareModifiers))
             .Where(s => !string.IsNullOrEmpty(s))
             .ToList();
         return items.Count == 0 ? "none" : string.Join(" | ", items);
