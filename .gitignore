@@ -1,0 +1,15 @@
+# Build outputs & packaged binaries
+**/bin/
+**/obj/
+dist/
+Installer/payload.zip
+*.exe
+*.dll
+*.pdb
+
+# IDE / OS artifacts
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,321 @@
+<Window x:Class="MouseMasterStudio.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="设置 - MouseMaster"
+        Width="860" Height="600" MinWidth="780" MinHeight="520"
+        WindowStartupLocation="CenterScreen"
+        Icon="app.ico"
+        Closing="Window_Closing">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="205"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Rail (Windows 11 Settings / Flow Launcher Style) -->
+        <Border Grid.Column="0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" BorderThickness="0,0,1,0" Padding="14,18">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,18">
+                    <Image Source="app.ico" Width="26" Height="26" Margin="0,0,10,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="MouseMaster" FontSize="15" FontWeight="SemiBold"/>
+                        <TextBlock Text="v1.0.0" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock DockPanel.Dock="Bottom" Text="关闭此窗口不影响后台运行&#x0a;退出请右键右下角托盘图标"
+                           FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Margin="6,10,6,0" TextWrapping="Wrap"/>
+
+                <StackPanel>
+                    <RadioButton x:Name="NavGeneral" Style="{StaticResource Win11NavItem}" IsChecked="True" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons" FontSize="14" Width="24" VerticalAlignment="Center"/>
+                            <TextBlock Text="常规" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavKeys" Style="{StaticResource Win11NavItem}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE765;" FontFamily="Segoe Fluent Icons" FontSize="14" Width="24" VerticalAlignment="Center"/>
+                            <TextBlock Text="按键映射" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavSpeed" Style="{StaticResource Win11NavItem}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE945;" FontFamily="Segoe Fluent Icons" FontSize="14" Width="24" VerticalAlignment="Center"/>
+                            <TextBlock Text="手感与速度" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+                    <RadioButton x:Name="NavCheatsheet" Style="{StaticResource Win11NavItem}" Checked="Nav_Checked">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons" FontSize="14" Width="24" VerticalAlignment="Center"/>
+                            <TextBlock Text="快捷键速查" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Right Settings Pages -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Padding="28,22,28,12">
+                <Grid>
+                    <!-- 1. General -->
+                    <StackPanel x:Name="PageGeneral">
+                        <TextBlock Text="常规" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="开机自动启动" FontSize="14" FontWeight="Medium"/>
+                                    <TextBlock Text="登录 Windows 时静默启动并在系统托盘待命" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <CheckBox x:Name="ChkStartup" Grid.Column="1" VerticalAlignment="Center" Click="ChkStartup_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="左键点击后自动退出操作模式" FontSize="14" FontWeight="Medium"/>
+                                    <TextBlock Text="关闭时点击后留在模式内，方便连续双击；开启则点完立刻恢复打字" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <CheckBox x:Name="ChkAutoExit" Grid.Column="1" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="配置文件目录" FontSize="14" FontWeight="Medium"/>
+                                    <TextBlock x:Name="TxtConfigDir" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="打开目录" VerticalAlignment="Center" Click="BtnOpenConfigDir_Click"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 2. Keybindings -->
+                    <StackPanel x:Name="PageKeys" Visibility="Collapsed">
+                        <TextBlock Text="按键映射" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="240"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="光标移动键位" FontSize="14" FontWeight="Medium"/>
+                                    <TextBlock Text="激活后控制鼠标移动的字母方向键（方向键始终保留）" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="CmbMovePreset" Grid.Column="1" VerticalAlignment="Center">
+                                    <ComboBoxItem Content="WASD（左手游戏手感，推荐）" Tag="WASD"/>
+                                    <ComboBoxItem Content="IJKL（右手基准行）" Tag="IJKL"/>
+                                    <ComboBoxItem Content="仅用方向键" Tag="ArrowsOnly"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="250"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="滚轮触发方式" FontSize="14" FontWeight="Medium"/>
+                                    <TextBlock Text="决定如何进行页面上下左右滚动" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="CmbScrollPreset" Grid.Column="1" VerticalAlignment="Center" SelectionChanged="CmbScrollPreset_SelectionChanged">
+                                    <ComboBoxItem Content="进入滚动模式后用移动键滚屏" Tag="ToggleMode"/>
+                                    <ComboBoxItem Content="使用独立滚动按键（K / J / H / L）" Tag="KJHL"/>
+                                </ComboBox>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="CardScrollToggle" Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="250"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="进入滚动模式的按键" FontSize="14" FontWeight="Medium"/>
+                                    <TextBlock Text="在激活操盘态下按此键进入滚动模式，按 Esc 退回" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0"/>
+                                </StackPanel>
+                                <ComboBox x:Name="CmbScrollToggle" Grid.Column="1" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <StackPanel>
+                                <TextBlock Text="激活后单键点击与拖拽" FontSize="14" FontWeight="Medium" Margin="0,0,0,4"/>
+                                <TextBlock Text="在 S 模式和选完标签落位后直接单按触发，无需再按 Shift 组合" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,12"/>
+                                <UniformGrid Columns="4">
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="左键点击" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbLeftClick"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="右键点击" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbRightClick"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="中键点击" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbMiddleClick"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="拖拽开关" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbDragToggle"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <StackPanel>
+                                <TextBlock Text="全局呼出快捷键（Ctrl + Shift + 下方按键）" FontSize="14" FontWeight="Medium" Margin="0,0,0,12"/>
+                                <UniformGrid Columns="5">
+                                    <StackPanel Margin="0,0,8,0">
+                                        <TextBlock Text="隐形操盘" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbScrollEntry"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,0">
+                                        <TextBlock Text="UI 控件打标" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbUiEntry"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,0">
+                                        <TextBlock Text="全屏网格" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbGridEntry"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,8,0">
+                                        <TextBlock Text="3×3 九宫格" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbRecEntry"/>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock Text="跨双屏瞬移" FontSize="12" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,0,0,4"/>
+                                        <ComboBox x:Name="CmbMonEntry"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 3. Speed -->
+                    <StackPanel x:Name="PageSpeed" Visibility="Collapsed">
+                        <TextBlock Text="手感与速度" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+
+                        <Border Style="{StaticResource Win11Card}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="52"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="44"/>
+                                    <RowDefinition Height="44"/>
+                                    <RowDefinition Height="44"/>
+                                    <RowDefinition Height="44"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock Grid.Row="0" Grid.Column="0" Text="起步速度（点按微调）" VerticalAlignment="Center" FontSize="13.5"/>
+                                <Slider x:Name="SldInitVel" Grid.Row="0" Grid.Column="1" Minimum="60" Maximum="400" TickFrequency="10" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
+                                <TextBlock x:Name="LblInitVel" Grid.Row="0" Grid.Column="2" Text="180" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"/>
+
+                                <TextBlock Grid.Row="1" Grid.Column="0" Text="最高速度（长按加速）" VerticalAlignment="Center" FontSize="13.5"/>
+                                <Slider x:Name="SldMaxVel" Grid.Row="1" Grid.Column="1" Minimum="300" Maximum="1600" TickFrequency="50" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
+                                <TextBlock x:Name="LblMaxVel" Grid.Row="1" Grid.Column="2" Text="650" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"/>
+
+                                <TextBlock Grid.Row="2" Grid.Column="0" Text="移动加速度" VerticalAlignment="Center" FontSize="13.5"/>
+                                <Slider x:Name="SldAccel" Grid.Row="2" Grid.Column="1" Minimum="200" Maximum="2500" TickFrequency="50" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
+                                <TextBlock x:Name="LblAccel" Grid.Row="2" Grid.Column="2" Text="900" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"/>
+
+                                <TextBlock Grid.Row="3" Grid.Column="0" Text="滚轮最高速度" VerticalAlignment="Center" FontSize="13.5"/>
+                                <Slider x:Name="SldWheelMax" Grid.Row="3" Grid.Column="1" Minimum="800" Maximum="5000" TickFrequency="100" IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="Slider_ValueChanged"/>
+                                <TextBlock x:Name="LblWheelMax" Grid.Row="3" Grid.Column="2" Text="2500" HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- 4. Cheatsheet -->
+                    <StackPanel x:Name="PageCheatsheet" Visibility="Collapsed">
+                        <TextBlock Text="快捷键速查" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,16"/>
+                        <Border Style="{StaticResource Win11Card}">
+                            <TextBox x:Name="TxtCheatsheet"
+                                     IsReadOnly="True"
+                                     TextWrapping="Wrap"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     FontFamily="Consolas, Microsoft YaHei UI"
+                                     FontSize="13.5"
+                                     VerticalScrollBarVisibility="Auto"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Bottom Action Bar (hidden on Cheatsheet) -->
+            <StackPanel x:Name="BottomActionBar" Grid.Row="1">
+                <!-- Windows 11 Fluent InfoBar Toast -->
+                <Border x:Name="SaveInfoBar"
+                        Visibility="Collapsed"
+                        Margin="28,0,28,10"
+                        Padding="14,10"
+                        CornerRadius="8"
+                        Background="{DynamicResource SystemFillColorSuccessBackgroundBrush}"
+                        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" Width="20" Height="20" CornerRadius="10"
+                                Background="{DynamicResource SystemFillColorSuccessBrush}"
+                                Margin="0,0,10,0" VerticalAlignment="Center">
+                            <TextBlock Text="&#xE73E;" FontFamily="Segoe Fluent Icons" Foreground="White" FontSize="11"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TxtSaveBanner" Grid.Column="1"
+                                   Text="设置已保存并立即生效"
+                                   FontSize="13" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <Button Grid.Column="2" Content="✕" FontSize="11" Padding="6,2"
+                                Background="Transparent" BorderThickness="0"
+                                Click="BtnCloseBanner_Click"/>
+                    </Grid>
+                </Border>
+
+                <Border BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="28,12">
+                    <DockPanel LastChildFill="False">
+                        <Button DockPanel.Dock="Left" Content="恢复默认" Padding="14,7" Click="BtnResetDefaults_Click"/>
+                        <Button DockPanel.Dock="Right" Content="保存并应用" Padding="20,7" FontWeight="SemiBold"
+                                Background="{DynamicResource AccentFillColorDefaultBrush}"
+                                Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                Click="BtnSaveApply_Click"/>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
